@@ -27,11 +27,10 @@ def get_debt_data(start_date='2024-10-01', end_date='2025-12-31'):
     df = db.raw_sql(sql)
     df['dlttq'] = pd.to_numeric(df['dlttq'], errors='coerce')
     df['dlcq'] = pd.to_numeric(df['dlcq'], errors='coerce')
-    df['debt_liability'] = df['dlcq'] + 0.5 * df['dlttq']
     df = df.rename(columns={'datadate': 'date'})
     df['date'] = pd.to_datetime(df['date'])
     
-    return df[['date', 'dlttq', 'dlcq', 'debt_liability']].sort_values('date').reset_index(drop=True)
+    return df[['date', 'dlttq', 'dlcq']].sort_values('date').reset_index(drop=True)
 
 def get_market_cap_data(start_date='2024-10-01', end_date='2025-12-31'):
     db = wrds.Connection(wrds_username='navid_namazi')
@@ -67,9 +66,10 @@ def interpolate_debt_series(debt_quarterly):
     
     result = pd.DataFrame({'date': daily_dates})
     
-    for col in ['debt_liability', 'dlttq', 'dlcq']:
+    for col in ['dlttq', 'dlcq']:
         f = interp1d(quarterly_days, debt_quarterly[col].values, kind='linear', fill_value='extrapolate')
         result[col] = f(daily_days)
     
+    result["L_t"]= result["dlcq"] + 0.5*result["dlttq"]
     return result
 
