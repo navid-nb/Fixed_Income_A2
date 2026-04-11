@@ -1,0 +1,112 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{FINA 60201A: Fixed-Income Securities}
+\fancyhead[R]{Winter 2026}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Fixed-Income Securities Assignment Report}}
+\author{Navid Namazi Baigi \\ Anas Maaiti \\ David Lasry}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+% PART 1: STRUCTURAL CREDIT ANALYSIS - MERTON MODEL
+% ============================================================================
+
+\section{Part 1: Structural Credit Analysis}
+
+\subsection{Data Collection}
+
+Quarterly debt data (short- and long-term liabilities) collected from Compustat for Johnson \& Johnson (Q4 2024--Q4 2025). Daily market capitalization from CRSP. Risk-free rates from FRED. All data aligned to common trading dates.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{part1-q3_debt_components.png}
+    \caption{Debt Components Over Time (DLC, DLTT, and Composite $L_t$)}
+    \label{fig:debt_components}
+\end{figure}
+\FloatBarrier
+
+\subsection{Asset Estimation Results}
+
+Using the iterative approach to back-solve from market equity values, we estimated J\&J's asset value and volatility. 
+The iterative apprach converged after the first iteration and a second iteration was done to get the final estimates. The reason for this is that the debt is so low and the company has a very low leverage ratio.
+
+\begin{table}[H]
+    \centering
+    \caption{Asset Parameters (December 31, 2025)}
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Metric} & \textbf{Value} \\
+        \midrule
+        Asset Value & \$525.84B \\
+        Asset Volatility (Daily) & 1.1596\% \\
+        Asset Volatility (Annual) & 18.41\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Figure~\ref{fig:asset_equity_timeseries} shows the asset value trajectory over 2025. The gap between assets and equity reflects debt obligations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{part1-q3_asset_equity_values.png}
+    \caption{Asset Value vs. Market Cap (2025)}
+    \label{fig:asset_equity_timeseries}
+\end{figure}
+\FloatBarrier
+
+\subsection{Default Frontier}
+
+Linear interpolation of default thresholds: \$28.21B at 1-year to \$39.44B at 20-year maturities, \$45.35B at 30-year.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{part1-q4_default_frontier.png}
+    \caption{Default Frontier Across Maturities}
+    \label{fig:default_frontier}
+\end{figure}
+\FloatBarrier
+
+\subsection{Credit Spread Analysis}
+
+Merton model applied using estimated asset value, volatility, and default frontier. Result: \textbf{The computed credit spreads are very small (less than 0.02 bps)}, reflecting J\&J's low leverage. The debt amount ($L_t \approx \$28 B $) is so low compared to the firm's asset value, that the probability of default colse to zero and therefore credit spreads are minimal. Spreads increase with maturity due to longer time horizon for adverse scenarios.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{part1-q5_credit_spread_term_structure_JnJ.png}
+    \caption{Credit Spread Term Structure (Merton Model)}
+    \label{fig:credit_spreads}
+\end{figure}
+\FloatBarrier
+
+
+% ============================================================================
+% PART 2: (Placeholder for future expansion)
+% ============================================================================
+
+\section{Part 2: Reduced-Form Model (To Be Completed)}
+
+
+\end{document}

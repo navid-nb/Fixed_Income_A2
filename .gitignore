@@ -75,3 +75,20 @@ Thumbs.db
 .DS_Store
 
 pgpass.conf
+
+
+
+# latex 
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cbl
+*.cb2
+*.fdb_latexmk
+*.gz
