@@ -116,7 +116,7 @@ def compute_credit_spreads_term_structure(V, sigma_V, default_frontier_func,
 
 def plot_credit_spread_term_structure(spreads_df, output_dir="output/", title_suffix=""):
     """
-    Plot credit spreads and default probabilities.
+    Plot credit spreads term structure.
     
     Parameters:
     -----------
@@ -125,28 +125,18 @@ def plot_credit_spread_term_structure(spreads_df, output_dir="output/", title_su
     output_dir : str
         Directory to save the plot
     title_suffix : str
-        Additional text for plot titles
+        Additional text for plot title
     """
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+    fig, ax = plt.subplots(figsize=(11, 6))
     
-    # Plot 1: Credit spreads
-    ax1.plot(spreads_df['maturity'], spreads_df['credit_spread_bps'], 
-            'b-', linewidth=2.5, marker='o', markersize=4)
-    ax1.fill_between(spreads_df['maturity'], spreads_df['credit_spread_bps'], alpha=0.2)
-    ax1.set_xlabel('Time to Maturity (years)', fontsize=11)
-    ax1.set_ylabel('Credit Spread (basis points)', fontsize=11)
-    ax1.set_title(f'Term Structure of Credit Spreads {title_suffix}', fontsize=12, fontweight='bold')
-    ax1.grid(True, alpha=0.3)
-    
-    # Plot 2: Default probabilities
-    ax2.plot(spreads_df['maturity'], spreads_df['prob_default'] * 100, 
-            'r-', linewidth=2.5, marker='o', markersize=4)
-    ax2.fill_between(spreads_df['maturity'], spreads_df['prob_default'] * 100, alpha=0.2, color='red')
-    ax2.set_xlabel('Time to Maturity (years)', fontsize=11)
-    ax2.set_ylabel('Risk-Neutral Probability of Default (%)', fontsize=11)
-    ax2.set_title(f'Term Structure of Default Probabilities {title_suffix}', fontsize=12, fontweight='bold')
-    ax2.grid(True, alpha=0.3)
+    # Plot: Credit spreads only (curve without markers or fill)
+    ax.plot(spreads_df['maturity'], spreads_df['credit_spread_bps'], 
+            'b-', linewidth=2.5)
+    ax.set_xlabel('Time to Maturity (years)', fontsize=11)
+    ax.set_ylabel('Credit Spread (basis points)', fontsize=11)
+    ax.set_title(f'Term Structure of Credit Spreads {title_suffix}', fontsize=12, fontweight='bold')
+    ax.grid(True, alpha=0.3)
     
     plt.tight_layout()
-    plt.savefig(f'{output_dir}credit_spread_term_structure{title_suffix.replace(" ", "_")}.png', dpi=300)
+    plt.savefig(f'{output_dir}part1-q5_credit_spread_term_structure{title_suffix.replace(" ", "_")}.png', dpi=300)
     plt.show()

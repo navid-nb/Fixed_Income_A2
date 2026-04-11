@@ -100,7 +100,7 @@ def plot_default_frontier(default_frontier_df, info_dict, output_folder = 'outpu
     
     # Save plot before showing
     os.makedirs(output_folder, exist_ok=True)
-    plt.savefig(os.path.join(output_folder, 'default_frontier_plot.png'), dpi=300)
+    plt.savefig(os.path.join(output_folder, 'part1-q4_default_frontier.png'), dpi=300)
     
     plt.show()
 
